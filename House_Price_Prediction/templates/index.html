@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · House Price Prediction{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>House Price Prediction Dashboard</h1>
+  <p>Dataset Source: {{ "Sample Demonstration Dataset" if artifact.dataset_source == "sample" else "Uploaded CSV Dataset" }}</p>
+</header>
+
+<section class="kpi-grid">
+  <div class="card">
+    <span class="label">Total Properties</span>
+    <strong class="value">{{ artifact.price_stats.count }}</strong>
+  </div>
+  <div class="card">
+    <span class="label">Average House Price</span>
+    <strong class="value">${{ "{:,.0f}".format(artifact.price_stats.mean) }}</strong>
+  </div>
+  <div class="card">
+    <span class="label">Minimum House Price</span>
+    <strong class="value">${{ "{:,.0f}".format(artifact.price_stats.min) }}</strong>
+  </div>
+  <div class="card">
+    <span class="label">Maximum House Price</span>
+    <strong class="value">${{ "{:,.0f}".format(artifact.price_stats.max) }}</strong>
+  </div>
+  <div class="card">
+    <span class="label">Model Accuracy (R² Score)</span>
+    <strong class="value">{{ "{:.2f}%".format(artifact.metrics.r2_score * 100) }}</strong>
+  </div>
+</section>
+
+<section class="chart-grid">
+  <div class="card">
+    <h2>Area vs House Price</h2>
+    <canvas id="areaPriceChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Actual vs Predicted Prices (20% Test Split)</h2>
+    <canvas id="actualPredictedChart"></canvas>
+  </div>
+</section>
+
+<script>
+  window.HOUSING_RECORDS = {{ records | tojson }};
+  window.TEST_PAIRS = {{ artifact.test_pairs | tojson }};
+</script>
+{% endblock %}

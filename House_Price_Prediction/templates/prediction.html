@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Price Prediction · House Price Prediction{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Predict House Price</h1>
+  <p>Predictions are computed live from the trained Scikit-learn Multiple Linear Regression pipeline.</p>
+</header>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<div class="two-col">
+  <form method="POST" class="card form-grid">
+    <label>Area (sq ft)
+      <input type="number" name="area" min="250" max="20000" required value="{{ entered.Area or 2200 }}" />
+    </label>
+    <label>Bedrooms
+      <input type="number" name="bedrooms" min="1" max="12" required value="{{ entered.Bedrooms or 3 }}" />
+    </label>
+    <label>Bathrooms
+      <input type="number" name="bathrooms" min="1" max="10" step="0.5" required value="{{ entered.Bathrooms or 2 }}" />
+    </label>
+    <label>Location
+      <select name="location" required>
+        {% for loc in artifact.locations %}
+        <option value="{{ loc }}" {% if entered.Location == loc %}selected{% endif %}>{{ loc }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>House Age (Years)
+      <input type="number" name="age" min="0" max="150" required value="{{ entered.Age or 8 }}" />
+    </label>
+    <label>Parking Availability
+      <select name="parking" required>
+        <option value="Yes" {% if entered.Parking == 'Yes' %}selected{% endif %}>Yes</option>
+        <option value="No" {% if entered.Parking == 'No' %}selected{% endif %}>No</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit" class="btn-primary">Predict Price</button>
+      <a href="{{ url_for('prediction') }}" class="btn-secondary">Reset</a>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2>Prediction Result</h2>
+    {% if result %}
+      <p class="predicted-price">${{ "{:,.2f}".format(result) }}</p>
+      <p>Model Test R²: {{ artifact.metrics.r2_score }} · RMSE: ${{ "{:,.0f}".format(artifact.metrics.rmse) }}</p>
+    {% else %}
+      <p>Submit the property form to calculate the estimated house price.</p>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card">
+  <div class="section-row">
+    <h2>Prediction History</h2>
+    <a href="{{ url_for('export_predictions') }}" class="btn-secondary">Download CSV</a>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Time</th><th>Location</th><th>Area</th><th>Beds/Baths</th><th>Age</th><th>Parking</th><th>Predicted Price</th></tr>
+    </thead>
+    <tbody>
+      {% for item in history %}
+      <tr>
+        <td>{{ item.timestamp }}</td>
+        <td>{{ item.Location }}</td>
+        <td>{{ item.Area }}</td>
+        <td>{{ item.Bedrooms }}/{{ item.Bathrooms }}</td>
+        <td>{{ item.Age }}</td>
+        <td>{{ item.Parking }}</td>
+        <td>${{ "{:,.0f}".format(item.Predicted_Price) }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No predictions yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

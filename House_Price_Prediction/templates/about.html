@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}About Project · House Price Prediction{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>About This College ML Project</h1>
+  <p>House Price Prediction Using Machine Learning (Multiple Linear Regression)</p>
+</header>
+
+<section class="card">
+  <h2>Problem Statement</h2>
+  <p>
+    Estimate residential property valuations objectively from historical housing features
+    (Area, Bedrooms, Bathrooms, Location, Age, and Parking Availability) using supervised
+    Multiple Linear Regression.
+  </p>
+  <h2>Evaluation Metrics</h2>
+  <ul>
+    <li>R² Score: {{ artifact.metrics.r2_score }}</li>
+    <li>Mean Squared Error (MSE): {{ "{:,.2f}".format(artifact.metrics.mse) }}</li>
+    <li>Root Mean Squared Error (RMSE): ${{ "{:,.2f}".format(artifact.metrics.rmse) }}</li>
+  </ul>
+</section>
+{% endblock %}

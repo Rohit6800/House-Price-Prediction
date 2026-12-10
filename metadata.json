@@ -1,0 +1,8 @@
+{
+  "name": "House Price Prediction Using Machine Learning",
+  "description": "A real-estate analytics and Multiple Linear Regression web dashboard for exploring housing datasets, cleaning records, training models, and predicting property prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

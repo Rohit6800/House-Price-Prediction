@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}House Price Prediction Using Machine Learning{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>HousePrice ML</strong>
+        <span>Multiple Linear Regression</span>
+      </div>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Home Dashboard</a>
+        <a href="{{ url_for('prediction') }}">Price Prediction</a>
+        <a href="{{ url_for('dataset') }}">Dataset Explorer</a>
+        <a href="{{ url_for('visualization') }}">Data Visualization</a>
+        <a href="{{ url_for('about') }}">About Project</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">Toggle Light / Dark</button>
+    </aside>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Data Visualization · House Price Prediction{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Data Visualizations</h1>
+  <p>Interactive Chart.js graphs and Seaborn/Matplotlib evaluation figures.</p>
+</header>
+
+<section class="chart-grid">
+  <div class="card">
+    <h2>Area vs House Price</h2>
+    <canvas id="areaPriceChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Actual vs Predicted Price</h2>
+    <canvas id="actualPredictedChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Feature Correlation Heatmap (Seaborn)</h2>
+    <img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}" alt="Feature Correlation Heatmap" style="max-width:100%;" />
+  </div>
+  <div class="card">
+    <h2>Actual vs Predicted Plot (Matplotlib)</h2>
+    <img src="{{ url_for('static', filename='images/actual_vs_predicted.png') }}" alt="Actual vs Predicted Plot" style="max-width:100%;" />
+  </div>
+</section>
+
+<script>
+  window.HOUSING_RECORDS = {{ records | tojson }};
+  window.TEST_PAIRS = {{ artifact.test_pairs | tojson }};
+</script>
+{% endblock %}
